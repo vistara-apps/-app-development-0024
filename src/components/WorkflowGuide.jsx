@@ -174,7 +174,7 @@ export function WorkflowGuide() {
               onClick={() => setActiveStep(step.id)}
             >
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-0">
                   <div className="flex items-center space-x-3">
                     <div className={`p-2 rounded-lg ${
                       isCompleted ? 'bg-accent text-white' : 'bg-muted'
@@ -193,7 +193,7 @@ export function WorkflowGuide() {
                       e.stopPropagation()
                       toggleStepCompletion(step.id)
                     }}
-                    className="flex items-center space-x-2"
+                    className="flex items-center justify-center space-x-2 w-full sm:w-auto"
                   >
                     {isCompleted ? (
                       <>
@@ -239,7 +239,7 @@ export function WorkflowGuide() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {bestPractices.map((practice, index) => (
               <div key={index} className="flex items-start space-x-3 p-4 border border-border rounded-lg">
                 <CheckCircle className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
