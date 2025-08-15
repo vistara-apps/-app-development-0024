@@ -1,39 +1,25 @@
 import React from 'react'
-import { cva } from 'class-variance-authority'
-import { clsx } from 'clsx'
+import { cn } from '../../lib/utils'
 
-const inputVariants = cva(
-  'flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        text: '',
-        number: '',
-      },
-    },
-    defaultVariants: {
-      variant: 'text',
-    },
-  }
-)
-
-const Input = React.forwardRef(({ className, type, variant, ...props }, ref) => {
+const Input = React.forwardRef(({ className, type = "text", ...props }, ref) => {
   return (
     <input
       type={type}
-      className={clsx(inputVariants({ variant }), className)}
+      className={cn(
+        "flex h-10 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
+        className
+      )}
       ref={ref}
       {...props}
     />
   )
 })
-Input.displayName = 'Input'
 
-const TextArea = React.forwardRef(({ className, ...props }, ref) => {
+const Textarea = React.forwardRef(({ className, ...props }, ref) => {
   return (
     <textarea
-      className={clsx(
-        'flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+      className={cn(
+        "flex min-h-[80px] w-full rounded-md border border-border bg-surface px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       ref={ref}
@@ -41,22 +27,20 @@ const TextArea = React.forwardRef(({ className, ...props }, ref) => {
     />
   )
 })
-TextArea.displayName = 'TextArea'
 
-const Select = React.forwardRef(({ className, children, ...props }, ref) => {
-  return (
-    <select
-      className={clsx(
-        'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-        className
-      )}
-      ref={ref}
-      {...props}
-    >
-      {children}
-    </select>
-  )
-})
-Select.displayName = 'Select'
+const Label = React.forwardRef(({ className, ...props }, ref) => (
+  <label
+    ref={ref}
+    className={cn(
+      "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+      className
+    )}
+    {...props}
+  />
+))
 
-export { Input, TextArea, Select }
+Input.displayName = "Input"
+Textarea.displayName = "Textarea"
+Label.displayName = "Label"
+
+export { Input, Textarea, Label }

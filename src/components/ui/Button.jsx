@@ -1,39 +1,44 @@
 import React from 'react'
-import { cva } from 'class-variance-authority'
-import { clsx } from 'clsx'
+import { cn } from '../../lib/utils'
 
-const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        secondary: 'bg-primary-100 text-primary-700 hover:bg-primary-200',
-        outline: 'border border-gray-300 bg-background hover:bg-gray-50 hover:text-gray-900',
-        destructive: 'bg-red-500 text-white hover:bg-red-600',
-      },
-      size: {
-        sm: 'h-9 rounded-md px-3',
-        md: 'h-10 px-4 py-2',
-        lg: 'h-11 rounded-md px-8',
-      },
-    },
-    defaultVariants: {
-      variant: 'primary',
-      size: 'md',
-    },
+const Button = React.forwardRef(({ 
+  className, 
+  variant = "primary", 
+  size = "md", 
+  children, 
+  ...props 
+}, ref) => {
+  const baseStyles = "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:pointer-events-none disabled:opacity-50"
+  
+  const variants = {
+    primary: "bg-primary text-white hover:bg-primary/90",
+    secondary: "bg-muted text-muted-foreground hover:bg-muted/80",
+    outline: "border border-border bg-surface hover:bg-muted",
+    destructive: "bg-red-500 text-white hover:bg-red-500/90"
   }
-)
+  
+  const sizes = {
+    sm: "h-9 px-3 text-sm",
+    md: "h-10 px-4 py-2",
+    lg: "h-11 px-8 text-lg"
+  }
 
-const Button = React.forwardRef(({ className, variant, size, ...props }, ref) => {
   return (
     <button
-      className={clsx(buttonVariants({ variant, size }), className)}
+      className={cn(
+        baseStyles,
+        variants[variant],
+        sizes[size],
+        className
+      )}
       ref={ref}
       {...props}
-    />
+    >
+      {children}
+    </button>
   )
 })
-Button.displayName = 'Button'
 
-export { Button, buttonVariants }
+Button.displayName = "Button"
+
+export { Button }
