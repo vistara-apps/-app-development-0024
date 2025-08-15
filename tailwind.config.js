@@ -4,16 +4,38 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        background: 'hsl(220 20% 98%)',
-        surface: 'hsl(0 0% 100%)',
-        primary: 'hsl(220 70% 50%)',
-        accent: 'hsl(145 70% 50%)',
-        border: 'hsl(220 13% 91%)',
-        muted: 'hsl(220 14% 96%)',
-        'muted-foreground': 'hsl(220 8.9% 46.1%)',
+        background: {
+          DEFAULT: 'hsl(220 20% 98%)',
+          dark: 'hsl(220 14% 10%)'
+        },
+        surface: {
+          DEFAULT: 'hsl(0 0% 100%)',
+          dark: 'hsl(220 13% 18%)'
+        },
+        primary: {
+          DEFAULT: 'hsl(220 70% 50%)',
+          dark: 'hsl(220 70% 60%)'
+        },
+        accent: {
+          DEFAULT: 'hsl(145 70% 50%)',
+          dark: 'hsl(145 70% 45%)'
+        },
+        border: {
+          DEFAULT: 'hsl(220 13% 91%)',
+          dark: 'hsl(220 13% 25%)'
+        },
+        muted: {
+          DEFAULT: 'hsl(220 14% 96%)',
+          dark: 'hsl(220 14% 16%)'
+        },
+        'muted-foreground': {
+          DEFAULT: 'hsl(220 8.9% 46.1%)',
+          dark: 'hsl(220 8.9% 60%)'
+        },
       },
       borderRadius: {
         'sm': '4px',
@@ -32,10 +54,12 @@ export default {
       },
       boxShadow: {
         'card': '0 2px 8px hsla(0, 0%, 0%, 0.08)',
+        'card-dark': '0 2px 8px hsla(0, 0%, 0%, 0.25)',
       },
       animation: {
         'fade-in': 'fadeIn 200ms ease-out',
         'slide-up': 'slideUp 300ms ease-out',
+        'spin-slow': 'spin 3s linear infinite',
       },
       keyframes: {
         fadeIn: {
@@ -50,4 +74,11 @@ export default {
     },
   },
   plugins: [],
+  variants: {
+    extend: {
+      backgroundColor: ['dark'],
+      textColor: ['dark'],
+      borderColor: ['dark'],
+    },
+  },
 }

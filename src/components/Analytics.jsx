@@ -92,27 +92,27 @@ export function Analytics() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-0">
         <div>
           <h1 className="text-display font-semibold text-gray-900">Performance Analytics</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Track and analyze your robotics performance metrics
           </p>
         </div>
-        <Button onClick={() => setShowAddData(true)}>
+        <Button onClick={() => setShowAddData(true)} className="w-full sm:w-auto">
           <Plus className="h-4 w-4 mr-2" />
           Add Data
         </Button>
       </div>
 
       {/* Key Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         <Card>
-          <CardContent className="p-6">
+          <CardContent className="p-4 md:p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Average Uptime</p>
-                <p className="text-2xl font-bold">{avgUptime}%</p>
+                <p className="text-xl md:text-2xl font-bold">{avgUptime}%</p>
                 <div className="flex items-center mt-1">
                   {uptimeChange >= 0 ? (
                     <TrendingUp className="h-4 w-4 text-accent mr-1" />
@@ -124,17 +124,17 @@ export function Analytics() {
                   </span>
                 </div>
               </div>
-              <Activity className="h-8 w-8 text-primary" />
+              <Activity className="h-7 w-7 md:h-8 md:w-8 text-primary" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="p-6">
+          <CardContent className="p-4 md:p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Total Output</p>
-                <p className="text-2xl font-bold">{totalOutput}</p>
+                <p className="text-xl md:text-2xl font-bold">{totalOutput}</p>
                 <div className="flex items-center mt-1">
                   {outputChange >= 0 ? (
                     <TrendingUp className="h-4 w-4 text-accent mr-1" />
@@ -146,42 +146,42 @@ export function Analytics() {
                   </span>
                 </div>
               </div>
-              <TrendingUp className="h-8 w-8 text-accent" />
+              <TrendingUp className="h-7 w-7 md:h-8 md:w-8 text-accent" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="p-6">
+          <CardContent className="p-4 md:p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Efficiency</p>
-                <p className="text-2xl font-bold">{avgEfficiency}%</p>
+                <p className="text-xl md:text-2xl font-bold">{avgEfficiency}%</p>
                 <p className="text-sm text-muted-foreground mt-1">Average</p>
               </div>
-              <Clock className="h-8 w-8 text-blue-500" />
+              <Clock className="h-7 w-7 md:h-8 md:w-8 text-blue-500" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="p-6">
+          <CardContent className="p-4 md:p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Cost Savings</p>
-                <p className="text-2xl font-bold">{formatCurrency(totalSavings)}</p>
+                <p className="text-xl md:text-2xl font-bold">{formatCurrency(totalSavings)}</p>
                 <p className="text-sm text-muted-foreground mt-1">6 months</p>
               </div>
-              <DollarSign className="h-8 w-8 text-accent" />
+              <DollarSign className="h-7 w-7 md:h-8 md:w-8 text-accent" />
             </div>
           </CardContent>
         </Card>
       </div>
 
       {/* Performance Trends */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
         <Card>
-          <CardHeader>
+          <CardHeader className="pb-2 md:pb-4">
             <CardTitle>Performance Trends</CardTitle>
             <CardDescription>Daily performance metrics over time</CardDescription>
           </CardHeader>
@@ -190,7 +190,7 @@ export function Analytics() {
               <select
                 value={selectedMetric}
                 onChange={(e) => setSelectedMetric(e.target.value)}
-                className="flex h-9 w-48 rounded-md border border-border bg-surface px-3 py-1 text-sm"
+                className="flex h-9 w-full sm:w-48 rounded-md border border-border bg-surface px-3 py-1 text-sm"
               >
                 <option value="uptime">Uptime %</option>
                 <option value="output">Output Units</option>
@@ -198,76 +198,91 @@ export function Analytics() {
                 <option value="errors">Error Count</option>
               </select>
             </div>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={performanceData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis 
-                  dataKey="date" 
-                  tickFormatter={(date) => new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                />
-                <YAxis />
-                <Tooltip 
-                  labelFormatter={(date) => formatDate(date)}
-                  formatter={(value) => [value, selectedMetric.charAt(0).toUpperCase() + selectedMetric.slice(1)]}
-                />
-                <Line 
-                  type="monotone" 
-                  dataKey={selectedMetric} 
-                  stroke="hsl(220 70% 50%)" 
-                  strokeWidth={2}
-                  dot={{ fill: 'hsl(220 70% 50%)', strokeWidth: 2 }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
+            <div className="h-[250px] md:h-[300px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={performanceData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis 
+                    dataKey="date" 
+                    tickFormatter={(date) => new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                    tick={{ fontSize: 12 }}
+                  />
+                  <YAxis tick={{ fontSize: 12 }} />
+                  <Tooltip 
+                    labelFormatter={(date) => formatDate(date)}
+                    formatter={(value) => [value, selectedMetric.charAt(0).toUpperCase() + selectedMetric.slice(1)]}
+                  />
+                  <Line 
+                    type="monotone" 
+                    dataKey={selectedMetric} 
+                    stroke="hsl(220 70% 50%)" 
+                    strokeWidth={2}
+                    dot={{ fill: 'hsl(220 70% 50%)', strokeWidth: 2 }}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader>
+          <CardHeader className="pb-2 md:pb-4">
             <CardTitle>Robot Output Distribution</CardTitle>
             <CardDescription>Output contribution by robot</CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={robotData}
-                  cx="50%"
-                  cy="50%"
-                  outerRadius={100}
-                  fill="#8884d8"
-                  dataKey="value"
-                  label={({ name, value }) => `${name}: ${value}%`}
-                >
-                  {robotData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
+            <div className="h-[250px] md:h-[300px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={robotData}
+                    cx="50%"
+                    cy="50%"
+                    outerRadius={window.innerWidth < 768 ? 80 : 100}
+                    fill="#8884d8"
+                    dataKey="value"
+                    label={({ name, value }) => `${name.length > 10 ? name.substring(0, 10) + '...' : name}: ${value}%`}
+                    labelLine={false}
+                  >
+                    {robotData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
           </CardContent>
         </Card>
       </div>
 
       {/* Cost Analysis */}
       <Card>
-        <CardHeader>
+        <CardHeader className="pb-2 md:pb-4">
           <CardTitle>Cost Analysis & ROI</CardTitle>
           <CardDescription>Monthly cost breakdown and savings</CardDescription>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={costSavingsData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="month" />
-              <YAxis tickFormatter={(value) => `$${value / 1000}k`} />
-              <Tooltip formatter={(value) => formatCurrency(value)} />
-              <Bar dataKey="laborCost" fill="hsl(220 70% 50%)" name="Labor Cost" />
-              <Bar dataKey="maintenanceCost" fill="hsl(262 70% 50%)" name="Maintenance Cost" />
-              <Bar dataKey="savings" fill="hsl(145 70% 50%)" name="Savings" />
-            </BarChart>
-          </ResponsiveContainer>
+          <div className="h-[300px] md:h-[350px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart 
+                data={costSavingsData}
+                margin={{ top: 5, right: 5, left: 5, bottom: 5 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="month" tick={{ fontSize: 12 }} />
+                <YAxis 
+                  tickFormatter={(value) => `$${value / 1000}k`} 
+                  tick={{ fontSize: 12 }}
+                  width={45}
+                />
+                <Tooltip formatter={(value) => formatCurrency(value)} />
+                <Bar dataKey="laborCost" fill="hsl(220 70% 50%)" name="Labor Cost" />
+                <Bar dataKey="maintenanceCost" fill="hsl(262 70% 50%)" name="Maintenance Cost" />
+                <Bar dataKey="savings" fill="hsl(145 70% 50%)" name="Savings" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </CardContent>
       </Card>
 

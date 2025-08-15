@@ -136,7 +136,7 @@ export function RobotAdvisor() {
           {recommendations.map((robot, index) => (
             <Card key={index} variant="elevated">
               <CardHeader>
-                <div className="flex items-start justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-0">
                   <div>
                     <CardTitle className="flex items-center gap-2">
                       <Bot className="h-5 w-5 text-primary" />
@@ -146,12 +146,12 @@ export function RobotAdvisor() {
                       by {robot.manufacturer}
                     </CardDescription>
                   </div>
-                  <div className="text-right">
+                  <div className="flex sm:flex-col sm:text-right gap-4 sm:gap-0">
                     <div className="flex items-center gap-1 text-sm text-muted-foreground">
                       <DollarSign className="h-4 w-4" />
                       {robot.estimatedCost}
                     </div>
-                    <div className="flex items-center gap-1 text-sm text-muted-foreground mt-1">
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground sm:mt-1">
                       <Clock className="h-4 w-4" />
                       {robot.implementationTime}
                     </div>
@@ -172,9 +172,9 @@ export function RobotAdvisor() {
                   </div>
                 </div>
 
-                <div className="flex gap-3 pt-4">
-                  <Button size="sm">Get Detailed Quote</Button>
-                  <Button variant="outline" size="sm">View Specifications</Button>
+                <div className="flex flex-col sm:flex-row gap-3 pt-4">
+                  <Button size="sm" className="w-full sm:w-auto">Get Detailed Quote</Button>
+                  <Button variant="outline" size="sm" className="w-full sm:w-auto">View Specifications</Button>
                 </div>
               </CardContent>
             </Card>
